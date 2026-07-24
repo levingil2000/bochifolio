@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heleina Charisse Palacio | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --surface-color: #1a1a1a;
+            --text-main: #f2f2f2;
+            --text-muted: #a0a0a0;
+            --accent: #d92525;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(13, 13, 13, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Parallax Backgrounds */
+        .parallax-divider {
+            position: relative;
+            height: 35vh;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .bg-1 { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1920&q=80'); }
+        .bg-2 { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1920&q=80'); }
+        .bg-3 { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1920&q=80'); }
+
+        .divider-text {
+            font-size: 2rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.2);
+            font-weight: bold;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 2rem;
+            position: relative;
+            z-index: 2;
+            background-color: var(--bg-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-main);
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            background: var(--surface-color);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            will-change: transform;
+        }
+
+        .about-image {
+            flex: 0 0 350px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.05);
+        }
+
+        .about-text h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        .about-text h2 {
+            font-size: 1.2rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Carousel Section */
+        .carousel-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform;
+        }
+
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            gap: 2rem;
+            padding: 1rem 0;
+            width: 100%;
+            -ms-overflow-style: none; /* Hide scrollbar IE */
+            scrollbar-width: none; /* Hide scrollbar Firefox */
+        }
+
+        .carousel::-webkit-scrollbar {
+            display: none; /* Hide scrollbar Chrome/Safari */
+        }
+
+        .carousel-item {
+            flex: 0 0 85%; /* Shows a peek of the next video */
+            scroll-snap-align: center;
+            background: var(--surface-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .carousel-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: absolute;
+            z-index: 10;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover { background: var(--accent); }
+        .prev-btn { left: -25px; }
+        .next-btn { right: -25px; }
+
+        /* Skills Section */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            will-change: transform;
+        }
+
+        .skill-tag {
+            background: var(--surface-color);
+            color: var(--text-main);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            background: rgba(217, 37, 37, 0.1);
+        }
+
+        /* Contact Section */
+        .contact-card {
+            background: var(--surface-color);
+            border-radius: 12px;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            will-change: transform;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item:hover, .contact-item a:hover {
+            color: var(--accent);
+        }
+        
+        .contact-item a {
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .about-content { flex-direction: column; text-align: center; }
+            .about-image { flex: 0 0 auto; width: 100%; max-width: 300px; }
+            .carousel-item { flex: 0 0 100%; }
+            .prev-btn { left: 0; }
+            .next-btn { right: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Header / About Divider -->
+    <div class="parallax-divider bg-1" id="about">
+        <div class="divider-text">Profile</div>
+    </div>
+
+    <!-- About Section -->
+    <section>
+        <div class="container">
+            <div class="about-content parallax-card">
+                <div class="about-image">
+                    <!-- Ensure the image file is in the same directory -->
+                    <img src="image_9284e7.jpg" alt="Heleina Charisse Palacio">
+                </div>
+                <div class="about-text">
+                    <h1>Heleina Charisse Palacio</h1>
+                    <h2>Video Editor • Graphic Artist • Multimedia Journalist</h2>
+                    <p>I am a passionate Broadcasting student at the Polytechnic University of the Philippines (PUP). I specialize in visual storytelling, combining my technical editing skills with a sharp journalistic eye to create compelling multimedia content, engaging promotional materials, and high-impact social media campaigns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Divider -->
+    <div class="parallax-divider bg-2" id="projects">
+        <div class="divider-text">Projects</div>
+    </div>
+
+    <!-- Projects Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Selected <span>Works</span></h2>
+            
+            <div class="carousel-wrapper parallax-card">
+                <button class="carousel-btn prev-btn" id="prevBtn">&#10094;</button>
+                
+                <div class="carousel" id="videoCarousel">
+                    <!-- Video 1 -->
+                    <div class="carousel-item">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/ln6P5HWP1-o" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <!-- Video 2 -->
+                    <div class="carousel-item">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/5R0ZLNEb2po" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <!-- Video 3 -->
+                    <div class="carousel-item">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/SMTgcgRwZO0" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <!-- Video 4 -->
+                    <div class="carousel-item">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/el1-GHGpAKg" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <!-- Video 5 -->
+                    <div class="carousel-item">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/6UQJWQokx4M" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <!-- Video 6 -->
+                    <div class="carousel-item">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/kK0LLyxNMwo" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <!-- Video 7 -->
+                    <div class="carousel-item">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/dP8m9tgYuJA" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn next-btn" id="nextBtn">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Divider -->
+    <div class="parallax-divider bg-3" id="skills">
+        <div class="divider-text">Expertise</div>
+    </div>
+
+    <!-- Skills Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Technical <span>Skills</span></h2>
+            <div class="skills-grid parallax-card">
+                <div class="skill-tag">Adobe Premiere Pro</div>
+                <div class="skill-tag">Adobe Photoshop</div>
+                <div class="skill-tag">Adobe Lightroom</div>
+                <div class="skill-tag">Canva</div>
+                <div class="skill-tag">CapCut</div>
+                <div class="skill-tag">Facebook Ad Campaigns</div>
+                <div class="skill-tag">TikTok Ad Campaigns</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Divider -->
+    <div class="parallax-divider bg-1" id="contact">
+        <div class="divider-text">Get in Touch</div>
+    </div>
+
+    <!-- Contact Section -->
+    <section>
+        <div class="container">
+            <div class="contact-card parallax-card">
+                <h2 class="section-title">Let's <span>Connect</span></h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">Open for collaborations, freelance work, and multimedia opportunities.</p>
+                
+                <div class="contact-links">
+                    <div class="contact-item">
+                        <strong>Email:</strong> <span>your.email@placeholder.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Phone:</strong> <span>+63 912 345 6789</span>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Facebook:</strong> <a href="https://www.facebook.com/heleina.charisse.palacio" target="_blank">facebook.com/heleina.charisse.palacio</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>YouTube:</strong> <a href="https://www.youtube.com/@HeleinaCharissePalacio" target="_blank">@HeleinaCharissePalacio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script>
+        // Smooth Parallax Motion for content cards
+        document.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.parallax-card');
+            const windowHeight = window.innerHeight;
+            
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                // Calculate distance from center of viewport
+                const distanceFromCenter = (rect.top + rect.height / 2) - (windowHeight / 2);
+                // Slight offset multiplier for floating effect
+                const yPos = distanceFromCenter * 0.05; 
+                card.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Carousel Controls
+        const track = document.getElementById('videoCarousel');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // Scroll amount is roughly the width of one item + gap
+        const scrollAmount = window.innerWidth < 900 ? window.innerWidth : window.innerWidth * 0.7;
+
+        nextBtn.addEventListener('click', () => {
+            track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
